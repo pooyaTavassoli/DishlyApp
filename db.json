@@ -1,0 +1,135 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "firstname": "John",
+      "lastname": "Smith",
+      "photo": "koch1.jpeg"
+    },
+    {
+      "id": "2",
+      "firstname": "Emma",
+      "lastname": "Johnson",
+      "photo": "koch2.jpeg"
+    },
+    {
+      "id": "3",
+      "firstname": "Lucas",
+      "lastname": "Martin",
+      "photo": "koch1.jpeg"
+    },
+    {
+      "id": "4",
+      "firstname": "Sophia",
+      "lastname": "Brown",
+      "photo": "koch3.jpeg"
+    },
+    {
+      "id": "5",
+      "firstname": "Daniel",
+      "lastname": "Wilson",
+      "photo": "koch2.jpeg"
+    },
+    {
+      "id": "6",
+      "firstname": "Olivia",
+      "lastname": "Davis",
+      "photo": "koch1.jpeg"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "1",
+      "name": "Spaghetti Carbonara",
+      "photo": "spagethi.jpeg",
+      "duration_of_cooking": 25,
+      "userId": 1,
+      "preparation": [
+        "Cook the spaghetti in salted boiling water until al dente.",
+        "Fry the bacon in a pan until crispy.",
+        "Mix the eggs and grated Parmesan in a bowl.",
+        "Drain the spaghetti and add it to the pan with the bacon.",
+        "Remove the pan from the heat and mix in the egg and Parmesan mixture.",
+        "Season with black pepper and serve immediately."
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Chicken Curry",
+      "photo": "chickenCurry.jpeg",
+      "duration_of_cooking": 40,
+      "userId": 2,
+      "preparation": [
+        "Cut the chicken into small pieces.",
+        "Chop the onion and garlic.",
+        "Fry the onion and garlic in a pan until soft.",
+        "Add the chicken and cook until lightly browned.",
+        "Add the curry powder and stir well.",
+        "Pour in the coconut milk and simmer for about 20 minutes.",
+        "Serve hot with rice."
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Margherita Pizza",
+      "photo": "margaretha.jpeg",
+      "duration_of_cooking": 30,
+      "userId": 1,
+      "preparation": [
+        "Preheat the oven to 220°C.",
+        "Roll out the pizza dough.",
+        "Spread tomato sauce evenly over the dough.",
+        "Add sliced mozzarella and fresh basil.",
+        "Drizzle with a little olive oil.",
+        "Bake for 10 to 15 minutes until the crust is golden."
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Beef Tacos",
+      "photo": "beefTacos.jpeg",
+      "duration_of_cooking": 20,
+      "userId": 4,
+      "preparation": [
+        "Heat a pan and cook the ground beef.",
+        "Season the beef with salt, pepper and taco seasoning.",
+        "Chop the tomato and lettuce.",
+        "Warm the taco shells according to the package instructions.",
+        "Fill each taco shell with beef, lettuce and tomato.",
+        "Add grated cheddar cheese and serve."
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Vegetable Stir Fry",
+      "photo": "vegetableStirFry.jpeg",
+      "duration_of_cooking": 15,
+      "userId": 6,
+      "preparation": [
+        "Wash and cut all vegetables into small pieces.",
+        "Heat some oil in a large pan or wok.",
+        "Add the vegetables and stir-fry for 5 to 7 minutes.",
+        "Add soy sauce and mix well.",
+        "Cook until the vegetables are tender but still slightly crunchy.",
+        "Serve with cooked rice."
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Chocolate Cake",
+      "photo": "chocolateCake.jpeg",
+      "duration_of_cooking": 55,
+      "userId": 1,
+      "preparation": [
+        "Preheat the oven to 180°C.",
+        "Mix the flour, cocoa powder and sugar in a bowl.",
+        "Add the eggs, melted butter and milk.",
+        "Mix everything until the batter is smooth.",
+        "Pour the batter into a greased cake tin.",
+        "Bake for about 40 minutes.",
+        "Let the cake cool before serving."
+      ]
+    }
+  ]
+
+}
