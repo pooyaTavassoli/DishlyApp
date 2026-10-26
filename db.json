@@ -60,13 +60,7 @@
       "duration_of_cooking": 40,
       "userId": 2,
       "preparation": [
-        "Cut the chicken into small pieces.",
-        "Chop the onion and garlic.",
-        "Fry the onion and garlic in a pan until soft.",
-        "Add the chicken and cook until lightly browned.",
-        "Add the curry powder and stir well.",
-        "Pour in the coconut milk and simmer for about 20 minutes.",
-        "Serve hot with rice."
+        "chup the chicken into small pieces., Chop the onion and garlic., Fry the onion and garlic in a pan until soft., Add the chicken and cook until lightly browned., Add the curry powder and stir well., Pour in the coconut milk and simmer for about 20 minutes., Serve hot with rice."
       ]
     },
     {
@@ -130,6 +124,6 @@
         "Let the cake cool before serving."
       ]
     }
-  ]
-
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

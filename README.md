@@ -4,12 +4,12 @@ A recipe management app built with **Vue.js**, **Quasar Framework**, and **JSON 
 
 ## Features
 
-* 📖 View recipes
-* ➕ Create new recipes
-* ✏️ Edit recipes
-* 🗑️ Delete recipes
-* 💾 Persist changes to `db.json`
-* 🔄 REST API communication with JSON Server
+*  View recipes
+*  Create new recipes
+*  Edit recipes
+*  Delete recipes
+*  Persist changes to `db.json`
+*  REST API communication with JSON Server
 
 ## Tech Stack
 
@@ -19,21 +19,12 @@ A recipe management app built with **Vue.js**, **Quasar Framework**, and **JSON 
 * **JSON** - Mock database
 
 ## Installation
-
-```bash
-npm install
-```
+- npm install / npm i
 
 Start the JSON Server:
-
-```bash
-npm run server
-```
+- npm run server
 
 In a separate terminal, start the application:
-
-```bash
-npm run dev
-```
+- npm run dev
 
 The app uses **JSON Server** as a mock backend, with recipe data stored in `db.json`. It demonstrates basic **CRUD operations**: Create, Read, Update, and Delete.

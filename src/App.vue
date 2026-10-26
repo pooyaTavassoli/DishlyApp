@@ -207,12 +207,12 @@ async function deleteData(recipe) {
             <q-file v-model="photoInput" class="col-12" accept="image/*" filled label="choose file"
               style="max-width: 420px"></q-file>
             <div style="width: 100%"></div>
-            <q-action class="justify-center" style="max-width: 420px">
+            <q-card-actions class="justify-center" style="max-width: 420px">
               <q-btn id="create" type="submit" filled class="q-ma-md bg-primary text-white col-6"
                 label="create"></q-btn>
               <q-btn id="delete" type="submit" filled class="q-ma-md bg-primary text-white col-6"
                 label="delete"></q-btn>
-            </q-action>
+            </q-card-actions>
           </q-form>
         </q-card-section>
       </q-card>
