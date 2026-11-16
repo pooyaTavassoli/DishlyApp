@@ -10,7 +10,7 @@
     "server": "json-server --watch db.json --port 3000"
   },
   "dependencies": {
-    "@quasar/extras": "^2.0.3",
+    "@quasar/extras": "^2.1.0",
     "git": "^0.1.5",
     "json-server": "^1.0.0-beta.15",
     "quasar": "^2.25.0",

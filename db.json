@@ -35,6 +35,11 @@
       "firstname": "Olivia",
       "lastname": "Davis",
       "photo": "koch1.jpeg"
+    },
+    {
+      "firstname": "",
+      "lastname": "",
+      "id": "hajC0bD6xtg"
     }
   ],
   "recipes": [
@@ -123,7 +128,15 @@
         "Bake for about 40 minutes.",
         "Let the cake cool before serving."
       ]
+    },
+    {
+      "name": "",
+      "preparation": [
+        ""
+      ],
+      "photo": "vegetableStirFry.jpeg",
+      "id": "GLSUMkl_CIQ"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
+ 
 }

@@ -12,6 +12,7 @@ const recipeInput = ref("");
 const photoInput = ref(null);
 const onUpdate = ref(false);
 const selectedRecipe = ref(null);
+const showCreateForm = ref(false)
 
 //loading before the user interact
 getData();
@@ -44,6 +45,7 @@ function getCook(recipe) {
 
 // create new recipe and user
 async function createData() {
+  showCreateForm.value= true
   const res = await fetch("http://localhost:3000/users", {
     method: "POST",
     body: JSON.stringify({
@@ -105,47 +107,59 @@ async function deleteData(recipe) {
 
   await getData();
 }
+//Form input
+const alarm = ()=>{
+
+
+}
+
 </script>
 <template>
   <!--main container-->
   <div class="container">
     <!--header-->
-    <div class="text-h4 col-12 bg-dark text-white q-pa-lg text-center">
-      Welcome to Dishly!
-      <q-btn href="#create-section" class="bg-primary q-pa-md" flat round label="lets create!" color="white"></q-btn>
+    <div class="bg-dark text-white text-right q-pa-md">
+             <q-btn id="create" @click="showCreateForm = true" label="create"></q-btn>
+              <q-btn id="start" href="#item-section"  label="discover" class="q-ml-md"></q-btn>
     </div>
     <div class="logo q-pa-lg row">
       <q-avatar style="min-width: 100%" class="flex flex-center" size="120px">
-        <img src="/img/logo.jpg" alt="logo" /></q-avatar>
+        <img src="/img/logo.jpg" alt="logo"
+      /></q-avatar>
     </div>
     <div class="item-container items-center column">
       <!--recipes cards-->
       <div>
         <p>click on a recipe to see the cook!</p>
       </div>
-      <q-card v-for="rec in recipes" :key="rec.id" class="row text-center q-mb-sm q-pa-md"
-        style="max-width: 800px; width: 100%">
-        <q-card-section class="col-6">
-          <figure>
-            <q-img class="card-images" :src="`/img/${rec.photo}`" :alt="rec.name" clickable @click="showCook(rec)"
-              style="height: 250px; max-width: 100%" />
-            <figcaption class="text-caption q-mt-sm">
-              {{ rec.name }}
-            </figcaption>
-          </figure>
-        </q-card-section>
 
-        <q-card-section class="col-6 text-center">
-          <div class="q-mb-lg">{{ rec.preparation.join() }}</div>
+      <div class="row q-col-gutter-md">
+        <div v-for="rec in recipes" :key="rec.id" class="col-12 col-sm-6 col-md-4">
+          <q-card id="item-section" class="text-center q-pa-sm full-height" style="max-width: 500px; max-height: 600px;" >
+            <q-card-section>
+              <figure>
+                <q-img class="card-images" :src="`/img/${rec.photo}`" :alt="rec.name" clickable @click="showCook(rec)" style="height: 200px; width: 100%"/>
 
-          <!--update or delete cards-->
-          <q-card-actions class="justify-center">
-            <q-btn @click="openUpdate(rec)" class="q-mt-lg" label="Change" color="primary" />
+                <figcaption class="text-caption q-mt-sm">
+                  {{ rec.name }}
+                </figcaption>
+              </figure>
+            </q-card-section>
 
-            <q-btn @click="deleteData(rec)" class="q-mt-lg" label="Delete" color="negative" />
-          </q-card-actions>
-        </q-card-section>
-      </q-card>
+            <q-card-section>
+              <div class="q-mb-lg">
+                {{ rec.preparation.join(", ") }}
+              </div>
+
+              <q-card-actions class="justify-center">
+                <q-btn id="change" @click="openUpdate(rec)" label="Change" />
+                <q-btn id="delete" @click="deleteData(rec)" label="Delete"/>
+              </q-card-actions>
+            </q-card-section>
+          </q-card>
+        </div>
+      </div>
+
       <q-dialog v-model="onUpdate">
         <q-card style="width: 500px; max-width: 90vw">
           <q-card-section>
@@ -154,21 +168,20 @@ async function deleteData(recipe) {
 
           <q-form @submit.prevent="update">
             <q-card-section>
-              <q-input v-model="foodNameInput" label="Food" filled class="q-mb-md" />
-              <q-input v-model="recipeInput" label="Recipe" filled class="q-mb-md" />
-              <q-file v-model="photoInput" accept="image/*" filled label="Choose file" />
+              <q-input v-model="foodNameInput" label="Food" filled class="q-mb-md"/>
+              <q-input v-model="recipeInput" label="Recipe" filled class="q-mb-md"/>
+              <q-file v-model="photoInput" accept="image/*" filled label="Choose file"/>
             </q-card-section>
             <q-card-actions class="justify-end">
-              <q-btn type="button" label="Cancel" color="grey" @click="onUpdate = false" />
+              <q-btn type="button" label="Cancel" color="grey" @click="onUpdate = false"/>
               <q-btn type="submit" label="Update" color="primary" />
             </q-card-actions>
           </q-form>
         </q-card>
       </q-dialog>
     </div>
-    <div class="text-h4 col-12 bg-dark text-white q-pa-lg text-center">
-      create
-    </div>
+    
+  
     <div class="item-container items-center column">
       <!--show cook dialog-->
       <q-dialog v-model="showingCook">
@@ -186,6 +199,7 @@ async function deleteData(recipe) {
         </q-card>
       </q-dialog>
       <!--create section-->
+      <q-dialog v-model="showCreateForm">
       <q-card id="create-section" class="q-mt-sm" style="max-width: 800px; width: 100%">
         <q-card-section>
           <p>
@@ -196,26 +210,20 @@ async function deleteData(recipe) {
             someone else’s inspiration.
           </p>
           <q-form @submit="createData" class="row justify-center" style="width: 100%">
-            <q-input v-model="firstNameInput" placeholder="first name" filled class="q-mb-md col-12"
-              style="max-width: 420px"></q-input>
-            <q-input v-model="lastNameInput" placeholder="last name" filled class="q-mb-md col-12"
-              style="max-width: 420px"></q-input>
-            <q-input v-model="foodNameInput" placeholder="food" filled class="q-mb-md col-12"
-              style="max-width: 420px"></q-input>
-            <q-input v-model="recipeInput" placeholder="recipe" filled class="q-mb-md col-12"
-              style="max-width: 420px"></q-input>
-            <q-file v-model="photoInput" class="col-12" accept="image/*" filled label="choose file"
-              style="max-width: 420px"></q-file>
-            <div style="width: 100%"></div>
-            <q-card-actions class="justify-center" style="max-width: 420px">
-              <q-btn id="create" type="submit" filled class="q-ma-md bg-primary text-white col-6"
-                label="create"></q-btn>
-              <q-btn id="delete" type="submit" filled class="q-ma-md bg-primary text-white col-6"
-                label="delete"></q-btn>
-            </q-card-actions>
+          <q-input   v-model="firstNameInput"   placeholder="first name"   filled   class="q-mb-md col-12"   style="max-width: 420px" :rules="[val => !!val || 'please enter your name!']" no-error-icon ></q-input> 
+          <q-input   v-model="lastNameInput"   placeholder="last name"   filled   class="q-mb-md col-12"   style="max-width: 420px" :rules="[val => !!val || 'please enter your name!']" no-error-icon></q-input> 
+          <q-input   v-model="foodNameInput"   placeholder="food"   filled   class="q-mb-md col-12"   style="max-width: 420px" :rules="[val => !!val || 'please enter your Food!']" no-error-icon ></q-input>
+           <q-input   v-model="recipeInput"   placeholder="recipe"   filled   class="q-mb-md col-12"   style="max-width: 420px" :rules="[val => !!val || 'please enter your recipe!']" no-error-icon></q-input> 
+           <q-file   v-model="photoInput"   class="col-12"   accept="image/*"   filled   label="choose file"   style="max-width: 420px" ></q-file> 
+           <div style="width: 100%"></div>
+            <q-card-actions class="flex flex-center column col-4 q-mb-sm"  style="max-width: 420px; height: 70px;" >   
+            <q-btn id="create" type="submit"  filled class="q-ma-md col-6" label="create" ></q-btn>  
+ <q-btn id="delete" type="submit" filled class="q-ma-md  col-6" label="delete"></q-btn>
+        </q-card-actions>
           </q-form>
         </q-card-section>
       </q-card>
+      </q-dialog>
     </div>
   </div>
 </template>
@@ -226,9 +234,13 @@ async function deleteData(recipe) {
   padding: 0;
   box-sizing: border-box;
 }
+html{
+  scroll-behavior: smooth; 
+}
 
 body {
   background-color: palegoldenrod;
+
 }
 
 img {
@@ -243,4 +255,21 @@ img {
 .card-images {
   border-radius: 5%;
 }
+#create{
+background-color: #038074;
+color: aliceblue;
+}
+
+#delete{
+background-color: #ae2e2e;
+color: aliceblue;
+}
+#change{
+background-color: #051e47;
+color: aliceblue;
+}
+#start{
+background-color: #c9603e;
+}
+
 </style>
