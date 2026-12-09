@@ -57,7 +57,6 @@ Open the local URL printed by Vite. The Vite development server forwards `/api` 
 - `npm run build` — build the frontend.
 - `npm run preview` — preview a frontend build.
 ## Copyright
-## Copyright
 
 Copyright (c) 2026 DishlyApp. All rights reserved.
 
