@@ -1,6 +1,11 @@
 # Dishly
 
 Dishly is a small recipe sharing app built with Vue 3, Quasar, and a Node.js API. It demonstrates recipe CRUD, account sign-in, cook ownership, and image/PDF attachments.
+<img width="1882" height="1097" alt="image" src="https://github.com/user-attachments/assets/34bc606e-4721-4ada-9b19-8737c919a01d" />
+<img width="1875" height="1077" alt="image" src="https://github.com/user-attachments/assets/726dca9f-0286-45da-8007-c52c5a342380" />
+
+
+
 
 ## Run locally
 
