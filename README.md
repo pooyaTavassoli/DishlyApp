@@ -56,3 +56,9 @@ Open the local URL printed by Vite. The Vite development server forwards `/api` 
 - `npm run server` — start the local API on port 3000 (or `PORT` if set); restarts when server source changes.
 - `npm run build` — build the frontend.
 - `npm run preview` — preview a frontend build.
+## Copyright
+## Copyright
+
+Copyright (c) 2026 DishlyApp. All rights reserved.
+
+This project and its source code are proprietary. No permission is granted to use, copy, modify, distribute, or commercialize this software without prior written permission from the copyright holder.
