@@ -53,7 +53,7 @@ Open the local URL printed by Vite. The Vite development server forwards `/api` 
 ## Scripts
 
 - `npm run dev` — start Vite.
-- `npm run server` — start the local API on port 3000 (or `PORT` if set); restarts when server source changes.
+- `npm run server` — start the local API on port 3000; restarts when server source changes.
 - `npm run build` — build the frontend.
 - `npm run preview` — preview a frontend build.
 ## License
